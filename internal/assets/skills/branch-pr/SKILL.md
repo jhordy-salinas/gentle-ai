@@ -121,6 +121,7 @@ All boxes must be checked:
 - Docs updated if behavior changed
 - Conventional commit format
 - No `Co-Authored-By` trailers
+- Branch diff scanned for added code comments — none narrate the obvious; every kept comment states a non-obvious WHY
 
 ---
 

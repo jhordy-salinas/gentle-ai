@@ -131,6 +131,7 @@ cd e2e && ./docker-test.sh
 - [ ] I have updated documentation if necessary
 - [ ] My commits follow Conventional Commits format
 - [ ] My commits do not include `Co-Authored-By` trailers
+- [ ] Branch diff scanned for added code comments — none narrate the obvious; every kept comment states a non-obvious WHY
 ```
 
 ---

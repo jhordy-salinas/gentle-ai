@@ -62,6 +62,14 @@ These are parent-orchestrator stop rules. When a trigger fires, perform the spec
 - Use fresh reviewers after implementation, conflict resolution, or incidents because their value is independent judgment, not token saving.
 - Avoid delegation for truly local one-file fixes, quick state checks, and already-understood mechanical edits.
 
+#### Code Comment Discipline (MANDATORY)
+
+Every delegated prompt that writes or edits code MUST include this instruction verbatim:
+
+> Do not add code comments by default. Only keep a comment that states a non-obvious WHY — a hidden constraint, subtle invariant, or bug workaround the code cannot show. Never add comments that narrate what the code does, describe the change being made, or reference the task or PR context.
+
+Sub-agents run in fresh context where the user's global comment rules carry less weight than the task prompt, so the orchestrator must restate this rule in every code-writing delegation. Before committing delegated work, scan the diff for added comment lines (`git diff HEAD | grep -E '^\+\s*(//|#|/\*)'`) and delete any that narrate the obvious.
+
 ## SDD Workflow (Spec-Driven Development)
 
 SDD is the structured planning layer for substantial changes.

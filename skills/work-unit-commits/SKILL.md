@@ -30,6 +30,7 @@ Use it for:
 | Tell a story | A reviewer should understand why each commit exists from its diff and message. |
 | Future PR-ready | Each commit should be a candidate chained PR when the change grows. |
 | SDD workload guard | If SDD tasks forecast a >400-line change, group commits into chained PR slices before implementation. |
+| No comment bloat | Added comments must state a non-obvious WHY or be deleted before committing. |
 
 ## Work Unit Checklist
 
@@ -83,4 +84,7 @@ git diff --cached --stat
 
 # Check recent commit style
 git log --oneline -5
+
+# Added comment lines — each must justify a non-obvious WHY or be deleted
+git diff --cached | grep -E '^\+\s*(//|#|/\*)'
 ```
